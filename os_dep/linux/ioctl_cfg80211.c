@@ -5742,10 +5742,10 @@ static int cfg80211_rtw_start_ap(struct wiphy *wiphy, struct net_device *ndev,
 	}
 #endif
 
+	pmlmeinfo->hidden_ssid_mode = settings->hidden_ssid;
+
 	ret = rtw_add_beacon(adapter, settings->beacon.head, settings->beacon.head_len,
 		settings->beacon.tail, settings->beacon.tail_len);
-
-	pmlmeinfo->hidden_ssid_mode = settings->hidden_ssid;
 
 	rtw_cfg80211_set_beacon_ies(ndev, settings->beacon.head,
 				    settings->beacon.head_len,
